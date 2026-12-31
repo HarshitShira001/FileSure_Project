@@ -1,0 +1,1215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure — Filing History | Tarangini Packaging Private Limited</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c41f31be8b37038c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#080908',
+        'surface-sidebar': '#090A08',
+        'surface-secondary': '#10120F',
+        'surface-card': '#141610',
+        'surface-elevated': '#191B13',
+        'on-surface': '#F5F3EC',
+        'text-primary': '#F5F3EC',
+        'text-secondary': '#B4B0A4',
+        'text-muted': '#858477',
+        'gold-accent': '#E7B83F',
+        'on-gold-accent': '#1B1505',
+        'gold-highlight': '#F5CA58',
+        'on-gold-highlight': '#1B1505',
+        'teal-accent': '#14B8A6',
+        'on-teal-accent': '#00201C',
+        'teal-deep': '#0D665C',
+        'on-teal-deep': '#F5F3EC',
+        'brown-dark': '#302317',
+        'on-brown-dark': '#F5F3EC',
+        'brown-warm': '#49321E',
+        'on-brown-warm': '#F5F3EC',
+        'border-subtle': '#2B281B',
+        'border-highlight': '#604F22',
+        'status-positive': '#22C55E',
+        'on-status-positive': '#05200E',
+        'status-negative': '#F87171',
+        'on-status-negative': '#2A0606',
+        'status-warning': '#E7B83F',
+        'on-status-warning': '#1B1505',
+        'status-info': '#14B8A6',
+        'on-status-info': '#00201C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .ambient-canvas {
+      background-color: #080908;
+      background-image:
+        radial-gradient(ellipse 680px 420px at 92% 4%, rgba(231, 184, 63, 0.08), transparent 70%),
+        radial-gradient(ellipse 520px 380px at 88% 96%, rgba(20, 184, 166, 0.06), transparent 70%),
+        radial-gradient(ellipse 460px 320px at 18% 92%, rgba(20, 184, 166, 0.04), transparent 70%);
+    }
+  </style>
+</head>
+<body class="ambient-canvas text-text-primary font-body antialiased selection:bg-gold-accent selection:text-on-gold-accent overflow-x-hidden">
+
+  <!-- Mobile Top Bar -->
+  <div class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-sidebar border-b border-border-subtle">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+      <span class="font-title text-title-md text-text-primary tracking-tight">File<span class="text-gold-accent">Sure</span></span>
+    </div>
+    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border-subtle text-text-secondary hover:text-gold-accent hover:border-border-highlight transition-colors duration-state-change ease-state-change">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="12" y2="12"></line>
+        <line x1="4" x2="20" y1="6" y2="6"></line>
+        <line x1="4" x2="20" y1="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-surface-canvas/80 lg:hidden" hidden></div>
+
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar (Fixed 224px on Desktop — exact parity with Screens 01–04) -->
+    <aside id="sidebar" aria-label="Primary Navigation" class="fixed inset-y-0 left-0 z-40 w-[224px] shrink-0 bg-surface-sidebar border-r border-border-subtle flex flex-col justify-between min-h-screen transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div>
+        <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-border-subtle">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+              <span class="font-title text-title-lg text-text-primary tracking-tight" data-design-text-token="title-lg">File<span class="text-gold-accent">Sure</span></span>
+            </div>
+            <button id="mobile-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden text-text-muted hover:text-text-primary p-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <p class="font-label text-label-sm text-text-muted uppercase tracking-widest mt-1" data-design-text-token="label-sm">Company Intelligence</p>
+        </div>
+
+        <!-- 5 Navigation Items (Filing History Active) -->
+        <nav class="px-gutter-sm py-gutter-lg flex flex-col gap-gutter-xs">
+          <a href="../company-overview/CompanyOverview.html" data-nav-target="Overview" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+              <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+              <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+              <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+            </svg>
+            <span class="font-label text-label-lg min-w-0 truncate" data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <a href="../financial-performance/FinancialPerformance.html" data-nav-target="Financial Performance" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <span class="font-label text-label-lg min-w-0 truncate" data-design-text-token="label-lg">Financial Performance</span>
+          </a>
+
+          <a href="../data-insights/DataInsights.html" data-nav-target="Data Insights" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+            <span class="font-label text-label-lg min-w-0 truncate" data-design-text-token="label-lg">Data Insights</span>
+          </a>
+
+          <a href="../company-timeline/CompanyTimeline.html" data-nav-target="Company Timeline" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="font-label text-label-lg min-w-0 truncate" data-design-text-token="label-lg">Company Timeline</span>
+          </a>
+
+          <a href="#filing-history" data-nav-target="Filing History" aria-current="page" class="nav-item relative flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-brown-dark border border-border-highlight text-gold-accent transition-colors duration-state-change ease-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <svg class="w-4 h-4 shrink-0 text-gold-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" x2="8" y1="13" y2="13"></line>
+              <line x1="16" x2="8" y1="17" y2="17"></line>
+            </svg>
+            <span class="font-label text-label-lg min-w-0 truncate" data-design-text-token="label-lg">Filing History</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-border-subtle">
+        <p class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Company Story</p>
+        <p class="font-mono text-mono-sm text-text-muted mt-0.5" data-design-text-token="mono-sm">Version 1.0</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 lg:pl-[224px] min-w-0">
+      <div class="max-w-[1280px] mx-auto px-gutter-md sm:px-gutter-lg xl:px-page-margin py-gutter-lg xl:py-gutter-xl pb-24 flex flex-col gap-section">
+
+        <!-- 4. Top Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-text-muted">
+              <a href="../company-overview/CompanyOverview.html" class="font-label text-label-md hover:text-text-primary transition-colors duration-state-change" data-design-text-token="label-md">Companies</a>
+              <span aria-hidden="true">/</span>
+              <span class="font-label text-label-md text-gold-accent" data-design-text-token="label-md">Filing History</span>
+            </nav>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">Filing <em class="italic text-gold-accent">History</em></h1>
+            <p class="font-body text-body-md text-text-secondary text-pretty max-w-prose" data-design-text-token="body-md">
+              Explore the company&#39;s statutory records, financial statements and corporate filings in one place.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm self-start sm:self-end shrink-0 bg-surface-card border border-border-subtle rounded-md px-gutter-md py-gutter-sm">
+            <div class="w-8 h-8 rounded bg-brown-dark border border-border-highlight flex items-center justify-center text-gold-accent shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" x2="8" y1="13" y2="13"></line>
+                <line x1="16" x2="8" y1="17" y2="17"></line>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Filing Ledger: 2016–2025</span>
+              <span class="font-mono text-mono-sm text-text-muted tabular-nums" data-design-text-token="mono-sm">19 Source Records · 18 Unique IDs</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 5. Company Identity Strip -->
+        <section aria-label="Company Identity" class="bg-surface-elevated border border-border-subtle rounded-md px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-brown-dark border border-border-highlight flex items-center justify-center shrink-0">
+              <span class="font-headline text-title-md text-gold-accent tracking-wide">TP</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-headline text-headline-md text-text-primary truncate" data-design-text-token="headline-md">
+                Tarangini Packaging Private Limited
+              </h2>
+              <p class="font-body text-body-sm text-text-muted" data-design-text-token="body-sm">
+                Complete corporate and financial filing explorer
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm lg:justify-end">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Incorporation Year</span>
+              <span id="strip-incorp-year" class="font-mono text-mono-sm text-gold-accent tabular-nums mt-0.5" data-design-text-token="mono-sm">2016</span>
+            </div>
+            <span class="hidden sm:block h-7 w-px bg-border-subtle" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Total Filing Records</span>
+              <span id="strip-total-filings" class="font-mono text-mono-sm text-text-primary tabular-nums mt-0.5" data-design-text-token="mono-sm">19</span>
+            </div>
+            <span class="hidden sm:block h-7 w-px bg-border-subtle" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">FYs with Accounts</span>
+              <span id="strip-fy-count" class="font-mono text-mono-sm text-teal-accent tabular-nums mt-0.5" data-design-text-token="mono-sm">8</span>
+            </div>
+            <span class="hidden sm:block h-7 w-px bg-border-subtle" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Latest Financial Year</span>
+              <span id="strip-latest-fy" class="font-mono text-mono-sm text-gold-accent tabular-nums mt-0.5" data-design-text-token="mono-sm">2024–25</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Filing Summary Cards (4 horizontally aligned cards) -->
+        <section aria-label="Filing Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Card 01: Total Filings -->
+          <article class="h-full bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Total Filings</span>
+              <span class="w-8 h-8 rounded bg-brown-dark border border-border-highlight flex items-center justify-center text-gold-accent shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-total-filings" class="font-display text-headline-lg text-gold-accent tabular-nums" data-design-text-token="headline-lg">19</p>
+              <p class="font-body text-body-sm text-text-secondary text-balance mt-1" data-design-text-token="body-sm">All source records preserved in ledger.</p>
+            </div>
+          </article>
+
+          <!-- Card 02: Filing Categories -->
+          <article class="h-full bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Filing Categories</span>
+              <span class="w-8 h-8 rounded bg-teal-deep/40 border border-teal-accent/30 flex items-center justify-center text-teal-accent shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                  <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-categories" class="font-display text-headline-lg text-teal-accent tabular-nums" data-design-text-token="headline-lg">8</p>
+              <p class="font-body text-body-sm text-text-secondary text-balance mt-1" data-design-text-token="body-sm">Distinct filing types in dataset.</p>
+            </div>
+          </article>
+
+          <!-- Card 03: Revised Filings -->
+          <article class="h-full bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Revised Filings</span>
+              <span class="w-8 h-8 rounded bg-brown-dark border border-border-highlight flex items-center justify-center text-gold-highlight shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-revised" class="font-display text-headline-lg text-gold-highlight tabular-nums" data-design-text-token="headline-lg">1</p>
+              <p class="font-body text-body-sm text-text-secondary text-balance mt-1" data-design-text-token="body-sm">Supersedes original FY 2021–22 filing.</p>
+            </div>
+          </article>
+
+          <!-- Card 04: Data Quality Flags -->
+          <article class="h-full bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Data Quality Flags</span>
+              <span class="w-8 h-8 rounded bg-status-negative/15 border border-status-negative/30 flex items-center justify-center text-status-negative shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <path d="M12 9v4"></path>
+                  <path d="M12 17h.01"></path>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <p id="kpi-flagged" class="font-display text-headline-lg text-status-negative tabular-nums" data-design-text-token="headline-lg">6</p>
+              <p class="font-body text-body-sm text-text-secondary text-balance mt-1" data-design-text-token="body-sm">Records with audit or chronology notes.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 7. Filing Search and Filter Toolbar -->
+        <section aria-label="Filing Search and Filter Toolbar" class="bg-surface-card border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-center">
+            <!-- Search Input -->
+            <div class="sm:col-span-2 lg:col-span-4 relative">
+              <label for="filing-search" class="sr-only">Search filings</label>
+              <svg class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="filing-search" type="search" placeholder="Search by filing ID, filing type or keyword..." class="w-full pl-9 pr-3 py-2 rounded bg-surface-elevated border border-border-subtle text-text-primary placeholder:text-text-muted font-body text-body-sm focus:outline-none focus:border-border-highlight focus:ring-1 focus:ring-gold-accent/40 transition-colors duration-state-change">
+            </div>
+
+            <!-- Filing Type -->
+            <div class="lg:col-span-2">
+              <label for="filter-type" class="sr-only">Filing Type</label>
+              <select id="filter-type" class="w-full px-3 py-2 rounded bg-surface-elevated border border-border-subtle text-text-primary font-body text-body-sm focus:outline-none focus:border-border-highlight focus:ring-1 focus:ring-gold-accent/40 transition-colors duration-state-change">
+                <option value="all">All Filing Types</option>
+              </select>
+            </div>
+
+            <!-- Financial Year -->
+            <div class="lg:col-span-2">
+              <label for="filter-fy" class="sr-only">Financial Year</label>
+              <select id="filter-fy" class="w-full px-3 py-2 rounded bg-surface-elevated border border-border-subtle text-text-primary font-body text-body-sm focus:outline-none focus:border-border-highlight focus:ring-1 focus:ring-gold-accent/40 transition-colors duration-state-change">
+                <option value="all">All Financial Years</option>
+              </select>
+            </div>
+
+            <!-- Filing Status -->
+            <div class="lg:col-span-2">
+              <label for="filter-status" class="sr-only">Filing Status</label>
+              <select id="filter-status" class="w-full px-3 py-2 rounded bg-surface-elevated border border-border-subtle text-text-primary font-body text-body-sm focus:outline-none focus:border-border-highlight focus:ring-1 focus:ring-gold-accent/40 transition-colors duration-state-change">
+                <option value="all">All Statuses</option>
+                <option value="Original">Original</option>
+                <option value="Revised">Revised</option>
+                <option value="Duplicate">Duplicate</option>
+                <option value="Flagged">Flagged</option>
+              </select>
+            </div>
+
+            <!-- Sort Control -->
+            <div class="lg:col-span-2">
+              <label for="filter-sort" class="sr-only">Sort Order</label>
+              <select id="filter-sort" class="w-full px-3 py-2 rounded bg-surface-elevated border border-border-subtle text-gold-accent font-label text-label-md focus:outline-none focus:border-border-highlight focus:ring-1 focus:ring-gold-accent/40 transition-colors duration-state-change">
+                <option value="desc">Newest First</option>
+                <option value="asc">Oldest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border-subtle/60">
+            <p id="results-count-text" class="font-mono text-mono-sm text-text-muted tabular-nums" data-design-text-token="mono-sm">
+              Showing 19 of 19 filings
+            </p>
+            <button id="reset-filters-btn" type="button" hidden class="font-label text-label-sm text-gold-accent hover:text-gold-highlight underline underline-offset-4 transition-colors duration-state-change" data-design-text-token="label-sm">
+              Reset Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- 8. Main Filing Records Table -->
+        <section aria-labelledby="filings-table-heading" class="bg-surface-card border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1 h-6 rounded-full bg-gold-accent shrink-0" aria-hidden="true"></span>
+              <div>
+                <h2 id="filings-table-heading" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">
+                  Company Filings
+                </h2>
+                <p class="font-body text-body-sm text-text-muted" data-design-text-token="body-sm">
+                  A complete record of available company filings from the supplied dataset.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs self-start sm:self-center">
+              <a href="../data-insights/DataInsights.html" class="px-3 py-1.5 rounded bg-surface-elevated border border-border-subtle text-gold-accent hover:border-border-highlight font-label text-label-md whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">
+                Data Insights →
+              </a>
+            </div>
+          </div>
+
+          <!-- Table Scroll Container -->
+          <div id="table-container" class="overflow-x-auto border border-border-subtle rounded">
+            <table class="w-full min-w-[920px] text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-elevated border-b border-border-subtle">
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Filing ID</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Filing Type</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Filing Date</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Financial Year</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Filing Details</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider">Status</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-text-muted uppercase tracking-wider text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="filings-tbody" class="divide-y divide-border-subtle font-body text-body-sm tabular-nums">
+                <!-- Populated dynamically from RAW_FILINGS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty / No Results State -->
+          <div id="table-empty" hidden class="bg-surface-elevated border border-border-subtle rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-brown-dark border border-border-highlight flex items-center justify-center text-gold-accent">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </div>
+            <h3 id="empty-title" class="font-title text-title-md text-text-primary" data-design-text-token="title-md">No filings match your search.</h3>
+            <p id="empty-desc" class="font-body text-body-sm text-text-secondary max-w-md" data-design-text-token="body-sm">
+              Try adjusting your search keywords or clearing active filters to inspect all 19 source records.
+            </p>
+            <button id="empty-reset-btn" type="button" class="mt-1 px-4 py-2 rounded bg-brown-dark border border-border-highlight text-gold-accent hover:text-gold-highlight font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              Reset Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- Missing FY 2020-21 Transparency Note -->
+        <section aria-label="Missing Financial Year Notice" class="bg-brown-dark/50 border border-border-highlight rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-status-warning mt-1.5 shrink-0" aria-hidden="true"></span>
+            <div>
+              <p class="font-title text-title-sm text-gold-highlight" data-design-text-token="title-sm">FY 2020–21 Accounts Unavailable</p>
+              <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">
+                No Accounts filing is present for FY 2020–21 in the source extract. No fabricated filing record is shown in this table.
+              </p>
+            </div>
+          </div>
+          <a href="../data-insights/DataInsights.html" class="shrink-0 font-label text-label-md text-gold-accent hover:text-gold-highlight whitespace-nowrap" data-design-text-token="label-md">
+            View Data Insight →
+          </a>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 10. Right-Side Filing Details Drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-surface-canvas/80" hidden></div>
+  <aside id="details-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden class="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-surface-elevated border-l border-border-highlight shadow-2xl flex flex-col justify-between overflow-y-auto">
+    <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Drawer Header -->
+      <div class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-border-subtle">
+        <div>
+          <span class="font-label text-label-sm text-gold-accent uppercase tracking-wider">Source Record Inspector</span>
+          <h2 id="drawer-heading" class="font-headline text-headline-md text-text-primary mt-0.5">Filing Details</h2>
+        </div>
+        <button id="drawer-close-x" type="button" aria-label="Close filing details" class="w-8 h-8 rounded bg-surface-card border border-border-subtle text-text-secondary hover:text-gold-accent hover:border-border-highlight flex items-center justify-center transition-colors duration-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Drawer Body -->
+      <div id="drawer-body" class="flex flex-col gap-gutter-lg"></div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="drawer-footer" class="p-gutter-lg border-t border-border-subtle bg-surface-card flex flex-wrap items-center justify-between gap-gutter-sm">
+      <button id="drawer-close-btn" type="button" class="px-4 py-2 rounded bg-surface-elevated border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change">
+        Close
+      </button>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a id="drawer-insight-link" href="../data-insights/DataInsights.html" hidden class="px-3 py-2 rounded bg-status-negative/15 border border-status-negative/30 text-status-negative hover:bg-status-negative/20 font-label text-label-md transition-colors duration-state-change">
+          View Related Insight
+        </a>
+        <a id="drawer-timeline-link" href="../company-timeline/CompanyTimeline.html" class="px-4 py-2 rounded bg-brown-dark border border-border-highlight text-gold-accent hover:text-gold-highlight font-label text-label-md transition-colors duration-state-change">
+          View on Company Timeline →
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Navigation Feedback Toast -->
+  <div id="nav-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 bg-surface-elevated border border-border-highlight rounded-md px-gutter-md py-gutter-sm shadow-lg flex items-center gap-gutter-sm">
+    <span class="w-2 h-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+    <span id="nav-toast-text" class="font-body text-body-sm text-text-primary"></span>
+  </div>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 1. SUPPLIED JSON DATASET (Tarangini Packaging Private Limited — 19 Filings)
+      // =========================================================================
+      var RAW_FILINGS = [
+        {
+          filing_id: 'S1001',
+          filing_type: 'Incorporation',
+          filing_date: '2016-07-11',
+          capital_lakhs: 1.00,
+          capital_raw: '₹100,000',
+          directors: ['Meera Joshi', 'Arvind Rao'],
+          notes: 'Company incorporated with ₹1,00,000 paid-up capital; initial directors Meera Joshi and Arvind Rao.'
+        },
+        {
+          filing_id: 'S1014',
+          filing_type: 'Accounts',
+          filing_date: '2017-10-28',
+          financial_year: '2016-17',
+          revenue_lakhs: 18.40,
+          profit_lakhs: -3.10,
+          reported_unit: 'Rupees',
+          notes: 'First annual financial statements; normalized from Rupees to ₹ Lakhs.'
+        },
+        {
+          filing_id: 'S1042',
+          filing_type: 'Accounts',
+          filing_date: '2018-10-26',
+          financial_year: '2017-18',
+          revenue_lakhs: 96.40,
+          profit_lakhs: 4.10,
+          reported_unit: 'Lakhs',
+          notes: 'Annual financial statements for FY 2017–18.'
+        },
+        {
+          filing_id: 'S1045',
+          filing_type: 'Annual Return',
+          filing_date: '2018-11-22',
+          financial_year: '2017-18',
+          shareholders_count: 2,
+          notes: 'Annual return filed for FY 2017–18 confirming 2 founding shareholders.'
+        },
+        {
+          filing_id: 'S1077',
+          filing_type: 'Share allotment',
+          filing_date: '2019-02-15',
+          shares_allotted: 15000,
+          funds_raised_lakhs: 45.00,
+          notes: 'Allotted 15,000 equity shares raising ₹45.00 Lakh in capital.'
+        },
+        {
+          filing_id: 'S1190',
+          filing_type: 'Loan repaid',
+          filing_date: '2019-06-30',
+          lender: 'Sample Bank',
+          loan_amount_crore: 1.20,
+          issue: {
+            category: 'Loan Chronology Inconsistency',
+            severity: 'High',
+            explanation: 'Loan repayment record (30 June 2019) is dated earlier than loan registration S1102 (20 January 2020).',
+            handling: 'Both original dates are preserved without reordering or claiming successful repayment.'
+          },
+          notes: 'Repayment record dated 30 June 2019 precedes S1102 registration (20 January 2020).'
+        },
+        {
+          filing_id: 'S1081',
+          filing_type: 'Accounts',
+          filing_date: '29/10/2019',
+          financial_year: '2018-19',
+          revenue_lakhs: 214.70,
+          profit_lakhs: 18.20,
+          reported_unit: 'Lakhs',
+          issue: {
+            category: 'Duplicate Filing Identifier & Mixed Date Format',
+            severity: 'High',
+            explanation: 'Duplicate filing identifier S1081 detected with DD/MM/YYYY date format (29/10/2019) alongside ISO record (2019-10-29).',
+            handling: 'Canonical record retained for financial series; duplicate preserved in source ledger.'
+          },
+          notes: 'Canonical FY 2018–19 financial statements (DD/MM/YYYY format in source).'
+        },
+        {
+          filing_id: 'S1081',
+          filing_type: 'Accounts',
+          filing_date: '2019-10-29',
+          financial_year: '2018-19',
+          revenue_lakhs: 214.70,
+          profit_lakhs: 18.20,
+          reported_unit: 'Lakhs',
+          is_duplicate_record: true,
+          issue: {
+            category: 'Duplicate Filing Identifier',
+            severity: 'High',
+            explanation: 'Duplicate filing identifier detected. Both source records are preserved for traceability.',
+            handling: 'Preserved in audit ledger; excluded from double-counting in financial metrics.'
+          },
+          notes: 'Duplicate source record with identical financial values and ISO date format.'
+        },
+        {
+          filing_id: 'S1085',
+          filing_type: 'Annual Return',
+          filing_date: '2019-11-28',
+          financial_year: '2018-19',
+          shareholders_count: 3,
+          notes: 'Annual return filed for FY 2018–19 reflecting updated shareholding post-allotment.'
+        },
+        {
+          filing_id: 'S1102',
+          filing_type: 'Loan registered',
+          filing_date: '2020-01-20',
+          lender: 'Sample Bank',
+          loan_amount_crore: 1.20,
+          issue: {
+            category: 'Loan Chronology Inconsistency',
+            severity: 'High',
+            explanation: 'Loan registration (20 January 2020) is dated after the corresponding repayment record S1190 (30 June 2019).',
+            handling: 'Preserved with chronology warning for compliance review.'
+          },
+          notes: 'Facility of ₹1.20 Crore registered with Sample Bank.'
+        },
+        {
+          filing_id: 'S1129',
+          filing_type: 'Accounts',
+          filing_date: '2020-11-24',
+          financial_year: '2019-20',
+          revenue_lakhs: 198.30,
+          profit_lakhs: -22.60,
+          reported_unit: 'Lakhs',
+          notes: 'Net loss of ₹22.60 Lakh reported on ₹198.30 Lakh revenue.'
+        },
+        {
+          filing_id: 'S1130',
+          filing_type: 'Director left',
+          filing_date: '2020-12-02',
+          director_name: 'Arvind Rao',
+          notes: 'Cessation of Arvind Rao from the board of directors.'
+        },
+        {
+          filing_id: 'S1131',
+          filing_type: 'Director joined',
+          filing_date: '2020-12-02',
+          director_name: 'Farah Khan',
+          notes: 'Appointment of Farah Khan to the board of directors.'
+        },
+        {
+          filing_id: 'S1166',
+          filing_type: 'Accounts',
+          filing_date: '2022-10-27',
+          financial_year: '2021-22',
+          revenue_lakhs: 402.90,
+          profit_lakhs: 31.50,
+          reported_unit: 'Lakhs',
+          is_superseded: true,
+          superseded_by: 'S1171',
+          issue: {
+            category: 'Superseded Financial Statement',
+            severity: 'Informational',
+            explanation: 'Original FY 2021–22 filing superseded by revised statement S1171 (Revenue ₹412.90L, Profit ₹29.80L).',
+            handling: 'Retained for historical reference; S1171 is used for primary calculations.'
+          },
+          notes: 'Original FY 2021–22 filing superseded by S1171.'
+        },
+        {
+          filing_id: 'S1171',
+          filing_type: 'Accounts',
+          filing_date: '2022-12-15',
+          financial_year: '2021-22',
+          revenue_lakhs: 412.90,
+          profit_lakhs: 29.80,
+          reported_unit: 'Lakhs',
+          is_revised: true,
+          revises_id: 'S1166',
+          notes: 'Revised financial statement available. The revised record is used for primary financial calculations.'
+        },
+        {
+          filing_id: 'S1204',
+          filing_type: 'Accounts',
+          filing_date: '2023-10-28',
+          financial_year: '2022-23',
+          revenue_lakhs: 638.00,
+          profit_lakhs: 54.00,
+          reported_unit: 'Crores',
+          notes: 'Reported in Crores in source extract; normalized to ₹638.00 Lakh revenue and ₹54.00 Lakh profit.'
+        },
+        {
+          filing_id: 'S1239',
+          filing_type: 'Accounts',
+          filing_date: '2024-10-30',
+          financial_year: '2023-24',
+          revenue_lakhs: 8.91,
+          profit_lakhs: 0.77,
+          reported_unit: 'Lakhs',
+          issue: {
+            category: 'Unusual Revenue Movement',
+            severity: 'High',
+            explanation: 'Reported revenue decreased by -98.60% from FY 2022–23 (₹638.00L) to FY 2023–24 (₹8.91L).',
+            handling: 'Preserved as reported without altering source values.'
+          },
+          notes: 'Substantial revenue movement flagged for verification.'
+        },
+        {
+          filing_id: 'S1242',
+          filing_type: 'Annual Return',
+          filing_date: '2024-11-18',
+          financial_year: '2023-24',
+          shareholders_count: 3,
+          notes: 'Annual return filed for FY 2023–24.'
+        },
+        {
+          filing_id: 'S1266',
+          filing_date: '2025-10-30',
+          filing_type: 'Accounts',
+          financial_year: '2024-25',
+          revenue_lakhs: 1124.60,
+          profit_lakhs: 102.30,
+          reported_unit: 'Lakhs',
+          notes: 'Latest available annual financial statements; 9.10% net profit margin.'
+        }
+      ];
+
+      // =========================================================================
+      // 2. DATE NORMALIZATION & PROCESSING LOGIC
+      // =========================================================================
+      var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function parseSourceDate(raw) {
+        if (!raw || typeof raw !== 'string') return { valid: false, ts: null, formatted: 'Date unavailable or invalid', original: raw || 'Missing' };
+        var trimmed = raw.trim();
+        var isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+        var dmyMatch = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmed);
+        var y, m, d;
+        if (isoMatch) {
+          y = parseInt(isoMatch[1], 10);
+          m = parseInt(isoMatch[2], 10);
+          d = parseInt(isoMatch[3], 10);
+        } else if (dmyMatch) {
+          d = parseInt(dmyMatch[1], 10);
+          m = parseInt(dmyMatch[2], 10);
+          y = parseInt(dmyMatch[3], 10);
+        } else {
+          return { valid: false, ts: null, formatted: 'Date unavailable or invalid', original: trimmed };
+        }
+        var dt = new Date(Date.UTC(y, m - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+          return { valid: false, ts: null, formatted: 'Date unavailable or invalid', original: trimmed };
+        }
+        return {
+          valid: true,
+          ts: dt.getTime(),
+          formatted: String(d).padStart(2, '0') + ' ' + MONTH_NAMES[m - 1] + ' ' + y,
+          original: trimmed
+        };
+      }
+
+      function formatLakhs(val) {
+        if (typeof val !== 'number' || isNaN(val)) return '—';
+        var abs = Math.abs(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (val < 0 ? '-₹' : '₹') + abs + ' Lakh';
+      }
+
+      function getTypeDisplay(type) {
+        var map = {
+          'Incorporation': { label: 'Incorporation', color: 'text-gold-accent', icon: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>' },
+          'Accounts': { label: 'Accounts', color: 'text-teal-accent', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M8 18v-2"></path><path d="M12 18v-4"></path><path d="M16 18v-6"></path>' },
+          'Annual Return': { label: 'Annual Return', color: 'text-gold-highlight', icon: '<rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>' },
+          'Share allotment': { label: 'Share Allotment', color: 'text-gold-accent', icon: '<circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>' },
+          'Loan registered': { label: 'Loan Registered', color: 'text-teal-accent', icon: '<line x1="3" x2="21" y1="22" y2="22"></line><polygon points="12 2 20 7 4 7"></polygon>' },
+          'Loan repaid': { label: 'Loan Repaid', color: 'text-gold-accent', icon: '<circle cx="12" cy="12" r="10"></circle><path d="M12 8v8"></path><path d="m8 12 4 4 4-4"></path>' },
+          'Director joined': { label: 'Director Joined', color: 'text-teal-accent', icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line>' },
+          'Director left': { label: 'Director Left', color: 'text-status-negative', icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="22" x2="16" y1="11" y2="11"></line>' }
+        };
+        return map[type] || { label: type || 'Unknown', color: 'text-text-secondary', icon: '<circle cx="12" cy="12" r="9"></circle>' };
+      }
+
+      function computeStatus(r) {
+        if (r.is_duplicate_record) return 'Duplicate';
+        if (r.is_revised) return 'Revised';
+        if (r.issue) return 'Flagged';
+        return 'Original';
+      }
+
+      function getStatusBadgeClass(status) {
+        if (status === 'Revised') return 'bg-brown-dark border border-border-highlight text-gold-accent';
+        if (status === 'Duplicate') return 'bg-status-negative/15 border border-status-negative/30 text-status-negative';
+        if (status === 'Flagged') return 'bg-gold-accent/15 border border-gold-accent/30 text-gold-accent';
+        return 'bg-surface-elevated border border-border-subtle text-text-secondary';
+      }
+
+      function buildSummaryText(r) {
+        if (r.filing_type === 'Incorporation') return 'Company incorporated with ' + r.capital_raw + ' capital (' + r.directors.join(', ') + ').';
+        if (r.filing_type === 'Accounts') {
+          var prefix = r.is_revised ? 'Revised statement · ' : (r.is_superseded ? 'Original (superseded) · ' : '');
+          return prefix + 'Revenue ' + formatLakhs(r.revenue_lakhs) + ', Profit ' + formatLakhs(r.profit_lakhs) + '.';
+        }
+        if (r.filing_type === 'Annual Return') return 'Annual return filed' + (r.shareholders_count ? ' (' + r.shareholders_count + ' shareholders).' : '.');
+        if (r.filing_type === 'Share allotment') return Number(r.shares_allotted).toLocaleString('en-IN') + ' shares allotted raising ' + formatLakhs(r.funds_raised_lakhs) + '.';
+        if (r.filing_type === 'Loan registered') return 'Loan registered with ' + r.lender + ' (₹' + r.loan_amount_crore.toFixed(2) + ' Crore).';
+        if (r.filing_type === 'Loan repaid') return 'Loan repayment recorded for ' + r.lender + ' (₹' + r.loan_amount_crore.toFixed(2) + ' Crore).';
+        if (r.filing_type === 'Director joined') return 'Appointment of ' + r.director_name + ' as director.';
+        if (r.filing_type === 'Director left') return 'Departure of ' + r.director_name + ' from board.';
+        return r.notes || 'Some filing details are unavailable in the source record.';
+      }
+
+      var processedFilings = RAW_FILINGS.map(function (r, idx) {
+        return {
+          uid: r.filing_id + '_' + idx,
+          raw: r,
+          parsedDate: parseSourceDate(r.filing_date),
+          status: computeStatus(r),
+          typeInfo: getTypeDisplay(r.filing_type),
+          summary: buildSummaryText(r)
+        };
+      });
+
+      // =========================================================================
+      // 3. POPULATE DYNAMIC KPIs & FILTER OPTIONS
+      // =========================================================================
+      var typeSelect = document.getElementById('filter-type');
+      var fySelect = document.getElementById('filter-fy');
+
+      (function initMetricsAndDropdowns() {
+        var catSet = {};
+        var fySet = {};
+        var revisedCount = 0;
+        var flaggedCount = 0;
+        var latestFy = '—';
+
+        processedFilings.forEach(function (item) {
+          var r = item.raw;
+          catSet[r.filing_type] = item.typeInfo.label;
+          if (r.financial_year) fySet[r.financial_year] = true;
+          if (r.filing_type === 'Accounts' && r.financial_year) latestFy = r.financial_year;
+          if (item.status === 'Revised') revisedCount++;
+          if (item.status === 'Flagged' || item.status === 'Duplicate') flaggedCount++;
+        });
+
+        document.getElementById('kpi-total-filings').textContent = String(processedFilings.length);
+        document.getElementById('kpi-categories').textContent = String(Object.keys(catSet).length);
+        document.getElementById('kpi-revised').textContent = String(revisedCount);
+        document.getElementById('kpi-flagged').textContent = String(flaggedCount);
+
+        document.getElementById('strip-total-filings').textContent = String(processedFilings.length);
+        document.getElementById('strip-fy-count').textContent = String(Object.keys(fySet).length);
+        document.getElementById('strip-latest-fy').textContent = latestFy.replace('-', '–');
+
+        Object.keys(catSet).forEach(function (key) {
+          var opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = catSet[key];
+          typeSelect.appendChild(opt);
+        });
+
+        Object.keys(fySet).sort().forEach(function (fy) {
+          var opt = document.createElement('option');
+          opt.value = fy;
+          opt.textContent = 'FY ' + fy.replace('-', '–');
+          fySelect.appendChild(opt);
+        });
+      })();
+
+      // =========================================================================
+      // 4. TABLE RENDERING & FILTERING
+      // =========================================================================
+      var searchInput = document.getElementById('filing-search');
+      var statusSelect = document.getElementById('filter-status');
+      var sortSelect = document.getElementById('filter-sort');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var resultsCountText = document.getElementById('results-count-text');
+      var tbody = document.getElementById('filings-tbody');
+      var tableContainer = document.getElementById('table-container');
+      var tableEmpty = document.getElementById('table-empty');
+      var emptyTitle = document.getElementById('empty-title');
+      var emptyDesc = document.getElementById('empty-desc');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTable() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var fType = typeSelect.value;
+        var fFy = fySelect.value;
+        var fStatus = statusSelect.value;
+        var sortDir = sortSelect.value;
+
+        var filtered = processedFilings.filter(function (item) {
+          var r = item.raw;
+          if (fType !== 'all' && r.filing_type !== fType) return false;
+          if (fFy !== 'all' && r.financial_year !== fFy) return false;
+          if (fStatus !== 'all' && item.status !== fStatus) return false;
+          if (q) {
+            var hay = [
+              r.filing_id, r.filing_type, item.typeInfo.label, r.filing_date,
+              r.financial_year || '', r.director_name || '', (r.directors || []).join(' '),
+              r.lender || '', r.notes || '', item.summary, item.status
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          var ta = a.parsedDate.valid ? a.parsedDate.ts : 0;
+          var tb = b.parsedDate.valid ? b.parsedDate.ts : 0;
+          return sortDir === 'asc' ? ta - tb : tb - ta;
+        });
+
+        var hasFilters = q !== '' || fType !== 'all' || fFy !== 'all' || fStatus !== 'all';
+        resetBtn.hidden = !hasFilters;
+        resultsCountText.textContent = 'Showing ' + filtered.length + ' of ' + processedFilings.length + ' filings';
+
+        if (processedFilings.length === 0) {
+          tableContainer.hidden = true;
+          tableEmpty.hidden = false;
+          emptyTitle.textContent = 'No company filing records are currently available.';
+          emptyDesc.textContent = 'The filing dataset is empty.';
+          emptyResetBtn.hidden = true;
+          return;
+        }
+
+        if (filtered.length === 0) {
+          tableContainer.hidden = true;
+          tableEmpty.hidden = false;
+          emptyTitle.textContent = q ? 'No filings match your search.' : 'No filing records found for the selected filters.';
+          emptyDesc.textContent = 'Try adjusting your search keywords or clearing active filters to inspect all ' + processedFilings.length + ' source records.';
+          emptyResetBtn.hidden = false;
+          tbody.innerHTML = '';
+          return;
+        }
+
+        tableContainer.hidden = false;
+        tableEmpty.hidden = true;
+
+        tbody.innerHTML = filtered.map(function (item) {
+          var r = item.raw;
+          var fyDisplay = r.financial_year ? 'FY ' + r.financial_year.replace('-', '–') : 'Not Applicable';
+          var fyClass = r.financial_year ? 'font-mono text-mono-sm text-text-secondary' : 'text-text-muted';
+          var dateClass = item.parsedDate.valid ? 'font-mono text-mono-sm text-text-secondary' : 'font-mono text-mono-sm text-status-negative';
+
+          return '<tr class="hover:bg-surface-elevated/80 transition-colors duration-state-change group">' +
+            '<td class="px-gutter-md py-3 font-mono text-mono-sm text-text-primary whitespace-nowrap">' +
+              escapeHtml(r.filing_id) +
+              (r.is_duplicate_record ? ' <span class="ml-1 text-status-negative font-label text-label-sm">(Dup)</span>' : '') +
+            '</td>' +
+            '<td class="px-gutter-md py-3 whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-2">' +
+                '<svg class="w-4 h-4 shrink-0 ' + item.typeInfo.color + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + item.typeInfo.icon + '</svg>' +
+                '<span class="text-text-primary font-medium">' + escapeHtml(item.typeInfo.label) + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3 whitespace-nowrap ' + dateClass + '">' + escapeHtml(item.parsedDate.formatted) + '</td>' +
+            '<td class="px-gutter-md py-3 whitespace-nowrap ' + fyClass + '">' + escapeHtml(fyDisplay) + '</td>' +
+            '<td class="px-gutter-md py-3 text-text-secondary max-w-md">' +
+              '<p class="text-pretty">' + escapeHtml(item.summary) + '</p>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3 whitespace-nowrap">' +
+              '<span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ' + getStatusBadgeClass(item.status) + '">' + escapeHtml(item.status) + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-3 text-right whitespace-nowrap">' +
+              '<button type="button" data-open-uid="' + escapeHtml(item.uid) + '" class="px-2.5 py-1 rounded bg-surface-elevated border border-border-subtle group-hover:border-border-highlight text-gold-accent hover:text-gold-highlight font-label text-label-sm transition-colors duration-state-change">View Details</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-uid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openDrawerForUid(btn.getAttribute('data-open-uid'));
+          });
+        });
+      }
+
+      // =========================================================================
+      // 5. RIGHT-SIDE FILING DETAILS DRAWER
+      // =========================================================================
+      var drawer = document.getElementById('details-drawer');
+      var drawerBackdrop = document.getElementById('drawer-backdrop');
+      var drawerBody = document.getElementById('drawer-body');
+      var drawerInsightLink = document.getElementById('drawer-insight-link');
+      var drawerTimelineLink = document.getElementById('drawer-timeline-link');
+      var drawerCloseX = document.getElementById('drawer-close-x');
+      var drawerCloseBtn = document.getElementById('drawer-close-btn');
+
+      function openDrawerForUid(uid) {
+        var item = processedFilings.find(function (f) { return f.uid === uid; });
+        if (!item) return;
+        var r = item.raw;
+
+        // 1. Record Information
+        var recordInfoHtml = '<section>' +
+          '<h3 class="font-label text-label-sm text-text-muted uppercase tracking-wider mb-gutter-sm">Record Information</h3>' +
+          '<div class="grid grid-cols-2 gap-gutter-sm">' +
+            '<div class="bg-surface-card border border-border-subtle rounded p-gutter-sm">' +
+              '<p class="font-label text-label-sm text-text-muted">Filing ID</p>' +
+              '<p class="font-mono text-mono-sm text-gold-accent mt-0.5">' + escapeHtml(r.filing_id) + '</p>' +
+            '</div>' +
+            '<div class="bg-surface-card border border-border-subtle rounded p-gutter-sm">' +
+              '<p class="font-label text-label-sm text-text-muted">Filing Status</p>' +
+              '<p class="mt-0.5"><span class="px-2 py-0.5 rounded-full font-label text-label-sm ' + getStatusBadgeClass(item.status) + '">' + escapeHtml(item.status) + '</span></p>' +
+            '</div>' +
+            '<div class="bg-surface-card border border-border-subtle rounded p-gutter-sm">' +
+              '<p class="font-label text-label-sm text-text-muted">Filing Type</p>' +
+              '<p class="font-body text-body-sm text-text-primary mt-0.5">' + escapeHtml(item.typeInfo.label) + '</p>' +
+            '</div>' +
+            '<div class="bg-surface-card border border-border-subtle rounded p-gutter-sm">' +
+              '<p class="font-label text-label-sm text-text-muted">Filing Date</p>' +
+              '<p class="font-mono text-mono-sm text-text-primary mt-0.5">' + escapeHtml(item.parsedDate.formatted) + '</p>' +
+            '</div>' +
+            (r.financial_year ? '<div class="col-span-2 bg-surface-card border border-border-subtle rounded p-gutter-sm"><p class="font-label text-label-sm text-text-muted">Financial Year</p><p class="font-mono text-mono-sm text-teal-accent mt-0.5">FY ' + escapeHtml(r.financial_year.replace('-', '–')) + '</p></div>' : '') +
+          '</div>' +
+        '</section>';
+
+        // 2. Filing Description
+        var descHtml = '<section>' +
+          '<h3 class="font-label text-label-sm text-text-muted uppercase tracking-wider mb-gutter-sm">Filing Description</h3>' +
+          '<div class="bg-surface-card border border-border-subtle rounded p-gutter-md">' +
+            '<p class="font-body text-body-sm text-text-primary text-pretty">' + escapeHtml(item.summary) + '</p>' +
+            (r.notes ? '<p class="font-body text-body-sm text-text-secondary mt-1.5">' + escapeHtml(r.notes) + '</p>' : '') +
+          '</div>' +
+        '</section>';
+
+        // 3. Relevant Information (Type-specific)
+        var relFields = [];
+        if (r.filing_type === 'Accounts') {
+          relFields.push({ label: 'Normalized Revenue', val: formatLakhs(r.revenue_lakhs) });
+          relFields.push({ label: 'Normalized Net Profit', val: formatLakhs(r.profit_lakhs) });
+          relFields.push({ label: 'Statement Version', val: r.is_revised ? 'Revised (Primary)' : (r.is_superseded ? 'Original (Superseded by S1171)' : 'Original') });
+          if (r.reported_unit) relFields.push({ label: 'Source Unit', val: r.reported_unit });
+        } else if (r.filing_type === 'Annual Return') {
+          if (typeof r.shareholders_count === 'number') relFields.push({ label: 'Shareholder Count', val: String(r.shareholders_count) });
+        } else if (r.filing_type === 'Share allotment') {
+          relFields.push({ label: 'Shares Allotted', val: Number(r.shares_allotted).toLocaleString('en-IN') });
+          if (typeof r.funds_raised_lakhs === 'number') relFields.push({ label: 'Funds Raised', val: formatLakhs(r.funds_raised_lakhs) });
+        } else if (r.filing_type === 'Loan registered' || r.filing_type === 'Loan repaid') {
+          relFields.push({ label: 'Lender', val: r.lender });
+          relFields.push({ label: 'Loan Amount', val: '₹' + r.loan_amount_crore.toFixed(2) + ' Crore' });
+          relFields.push({ label: 'Event Date', val: item.parsedDate.formatted });
+        } else if (r.filing_type === 'Director joined' || r.filing_type === 'Director left') {
+          relFields.push({ label: 'Director Name', val: r.director_name });
+          relFields.push({ label: r.filing_type === 'Director joined' ? 'Appointment Date' : 'Departure Date', val: item.parsedDate.formatted });
+        } else if (r.filing_type === 'Incorporation') {
+          relFields.push({ label: 'Incorporation Date', val: item.parsedDate.formatted });
+          relFields.push({ label: 'Initial Capital', val: r.capital_raw });
+          relFields.push({ label: 'Founding Directors', val: r.directors.join(', ') });
+        }
+
+        var relHtml = '<section>' +
+          '<h3 class="font-label text-label-sm text-text-muted uppercase tracking-wider mb-gutter-sm">Relevant Information</h3>' +
+          '<div class="bg-surface-card border border-border-subtle rounded divide-y divide-border-subtle">' +
+            relFields.map(function (f) {
+              return '<div class="px-gutter-md py-2.5 flex items-center justify-between gap-2">' +
+                '<span class="font-label text-label-sm text-text-secondary">' + escapeHtml(f.label) + '</span>' +
+                '<span class="font-mono text-mono-sm text-text-primary tabular-nums text-right">' + escapeHtml(f.val) + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</section>';
+
+        // 4. Data Quality Information
+        var dqHtml = '<section>' +
+          '<h3 class="font-label text-label-sm text-text-muted uppercase tracking-wider mb-gutter-sm">Data Quality Information</h3>';
+        if (r.issue) {
+          dqHtml += '<div class="bg-status-negative/10 border border-status-negative/30 rounded p-gutter-md flex flex-col gap-1.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-title text-title-sm text-status-negative">' + escapeHtml(r.issue.category) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-status-negative/15 text-status-negative font-label text-label-sm">' + escapeHtml(r.issue.severity) + '</span>' +
+            '</div>' +
+            '<p class="font-body text-body-sm text-text-primary">' + escapeHtml(r.issue.explanation) + '</p>' +
+            '<p class="font-body text-body-sm text-text-secondary"><strong class="text-gold-accent font-medium">Handling:</strong> ' + escapeHtml(r.issue.handling) + '</p>' +
+          '</div>';
+        } else {
+          dqHtml += '<div class="bg-surface-card border border-border-subtle rounded p-gutter-md flex items-center gap-2">' +
+            '<span class="w-2 h-2 rounded-full bg-status-positive shrink-0" aria-hidden="true"></span>' +
+            '<span class="font-body text-body-sm text-text-secondary">No data-quality issue detected for this record.</span>' +
+          '</div>';
+        }
+        dqHtml += '</section>';
+
+        // 5. Source Record (Raw key-value fields)
+        var rawPairs = [
+          ['filing_id', r.filing_id],
+          ['filing_type', r.filing_type],
+          ['filing_date (raw)', item.parsedDate.original]
+        ];
+        if (r.financial_year) rawPairs.push(['financial_year', r.financial_year]);
+        if (r.reported_unit) rawPairs.push(['reported_unit', r.reported_unit]);
+        if (r.is_revised) rawPairs.push(['revises_id', r.revises_id]);
+        if (r.is_superseded) rawPairs.push(['superseded_by', r.superseded_by]);
+        if (r.is_duplicate_record) rawPairs.push(['audit_flag', 'duplicate_identifier']);
+
+        var sourceHtml = '<section>' +
+          '<h3 class="font-label text-label-sm text-gold-accent uppercase tracking-wider mb-gutter-sm">Source Record</h3>' +
+          '<div class="bg-surface-secondary border border-border-subtle rounded divide-y divide-border-subtle font-mono text-mono-sm">' +
+            rawPairs.map(function (p) {
+              return '<div class="px-gutter-md py-2 flex items-center justify-between gap-2">' +
+                '<span class="text-text-muted">' + escapeHtml(p[0]) + '</span>' +
+                '<span class="text-text-primary">' + escapeHtml(p[1]) + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</section>';
+
+        drawerBody.innerHTML = recordInfoHtml + descHtml + relHtml + dqHtml + sourceHtml;
+
+        // Footer actions
+        drawerInsightLink.hidden = !r.issue && !r.is_revised;
+        drawerTimelineLink.href = '../company-timeline/CompanyTimeline.html#event-' + encodeURIComponent(r.filing_id);
+
+        drawer.hidden = false;
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeDrawerModal() {
+        drawer.hidden = true;
+        drawerBackdrop.hidden = true;
+      }
+
+      drawerCloseX.addEventListener('click', closeDrawerModal);
+      drawerCloseBtn.addEventListener('click', closeDrawerModal);
+      drawerBackdrop.addEventListener('click', closeDrawerModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !drawer.hidden) closeDrawerModal();
+      });
+
+      // Wire Filter Controls
+      searchInput.addEventListener('input', renderTable);
+      typeSelect.addEventListener('change', renderTable);
+      fySelect.addEventListener('change', renderTable);
+      statusSelect.addEventListener('change', renderTable);
+      sortSelect.addEventListener('change', renderTable);
+
+      function resetFilters() {
+        searchInput.value = '';
+        typeSelect.value = 'all';
+        fySelect.value = 'all';
+        statusSelect.value = 'all';
+        renderTable();
+      }
+      resetBtn.addEventListener('click', resetFilters);
+      emptyResetBtn.addEventListener('click', resetFilters);
+
+      // Mobile sidebar drawer
+      var sidebar = document.getElementById('sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var closeBtn = document.getElementById('mobile-close-btn');
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+        menuBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (menuBtn) menuBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Initial render
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>
